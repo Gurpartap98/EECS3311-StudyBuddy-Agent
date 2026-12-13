@@ -32,6 +32,10 @@ public final class StudyBuddyApp {
     }
 
     public static void main(String[] args) {
+        if (args != null && args.length == 1 && "--eval-session".equals(args[0])) {
+            EvalSession.run(bootstrapQuietly());
+            return;
+        }
         ParsedArgs parsed = ParsedArgs.parse(args);
         if (parsed.help) {
             printHelp();
@@ -72,6 +76,16 @@ public final class StudyBuddyApp {
         AiUsageLog.get().setLogFile(config.dataDir().resolve("ai-usage.log"));
         System.out.println("StudyBuddy data dir: " + config.dataDir());
         return new AgentController(store, llm, progress);
+    }
+
+    private static AgentController bootstrapQuietly() {
+        java.io.PrintStream stdout = System.out;
+        try {
+            System.setOut(System.err);
+            return bootstrap();
+        } finally {
+            System.setOut(stdout);
+        }
     }
 
     private static void printHelp() {

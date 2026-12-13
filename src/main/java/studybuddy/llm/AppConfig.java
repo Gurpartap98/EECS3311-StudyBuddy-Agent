@@ -27,7 +27,7 @@ public final class AppConfig {
     }
 
     public Optional<String> apiKey() {
-        String key = get("LLM_API_KEY", "");
+        String key = get("LLM_API_KEY", get("GROQ_API_KEY", get("OPENAI_API_KEY", "")));
         if (key.isBlank() || key.contains("YOUR_LOCAL_API_KEY")) {
             return Optional.empty();
         }
