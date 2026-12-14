@@ -1,0 +1,121 @@
+{
+  "input_id": "step-2",
+  "status": "completed",
+  "output": "I can't browse the web, send email, or export transcripts to external filesystem locations. Created demo quiz \"Demo CPU Scheduling Quiz\" with 3 MCQ questions\nQuiz id: 8a4eb17e-3be2-4686-9afe-1c8f8579432a",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": null,
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_7d60ae43432e4f79ba949460a08e4bdb",
+      "case_id": "java-course-preflight",
+      "input_id": "step-2",
+      "spans": [
+        {
+          "trace_id": "c9eafedf8a786b9be46a8ef3dfee6b5f",
+          "span_id": "838e41aa1892894d",
+          "parent_span_id": null,
+          "name": "studybuddy.request",
+          "kind": "internal",
+          "status": "unset",
+          "start_time_unix_nano": 1797200500798914053,
+          "end_time_unix_nano": 1797200500805558971,
+          "duration_nano": 6644918,
+          "attributes": {},
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "studybuddy",
+            "version": ""
+          },
+          "links": []
+        }
+      ],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 1,
+      "retained_spans": 1,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_7d60ae43432e4f79ba949460a08e4bdb",
+      "input_id": "step-2",
+      "step_id": "step-2",
+      "submission_id": "submission-eafd5398393c0751097b2fd1ee6d3f30",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "9d39659f52fd101423fe32b824f8365735834af470615f7a1dbb71e34abc2037",
+          "size_bytes": 712,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "2ea7f42510d86f86e8b06632f05f1317f0e6ba22e0d7b82f0d2bb93bca952b0f"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "not_captured",
+      "observed_count": null,
+      "retained_count": 0,
+      "omitted_count": null,
+      "reasons": [
+        "not_enabled"
+      ]
+    }
+  }
+}

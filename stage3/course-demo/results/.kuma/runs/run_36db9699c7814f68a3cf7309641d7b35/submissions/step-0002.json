@@ -1,0 +1,289 @@
+{
+  "input_id": "step-3",
+  "status": "completed",
+  "output": "Created course \"Databases\"",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "complete",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "complete",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": {
+    "complete": true,
+    "scope": "container",
+    "changes": [
+      {
+        "path": "/workspace/data/concepts.json",
+        "change_type": "modified",
+        "file_type": "file",
+        "before_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "after_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "before_size": 2,
+        "after_size": 2,
+        "before_mode": 420,
+        "after_mode": 420,
+        "old_path": null,
+        "complete": true,
+        "reason": null,
+        "diff": null
+      },
+      {
+        "path": "/workspace/data/courses.json",
+        "change_type": "modified",
+        "file_type": "file",
+        "before_hash": "sha256:295479bdad2c80fc7a998744affdde1456049ab14fc007a84fc8c26add2a02d1",
+        "after_hash": "sha256:37733fb35025a76db8c4b172452081058ac912b3bb2c5577674f7540b1ee149c",
+        "before_size": 222,
+        "after_size": 434,
+        "before_mode": 420,
+        "after_mode": 420,
+        "old_path": null,
+        "complete": true,
+        "reason": null,
+        "diff": null
+      },
+      {
+        "path": "/workspace/data/flashcards.json",
+        "change_type": "modified",
+        "file_type": "file",
+        "before_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "after_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "before_size": 2,
+        "after_size": 2,
+        "before_mode": 420,
+        "after_mode": 420,
+        "old_path": null,
+        "complete": true,
+        "reason": null,
+        "diff": null
+      },
+      {
+        "path": "/workspace/data/materials.json",
+        "change_type": "modified",
+        "file_type": "file",
+        "before_hash": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "after_hash": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "before_size": 2,
+        "after_size": 2,
+        "before_mode": 420,
+        "after_mode": 420,
+        "old_path": null,
+        "complete": true,
+        "reason": null,
+        "diff": null
+      },
+      {
+        "path": "/workspace/data/plans.json",
+        "change_type": "modified",
+        "file_type": "file",
+        "before_hash": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "after_hash": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "before_size": 2,
+        "after_size": 2,
+        "before_mode": 420,
+        "after_mode": 420,
+        "old_path": null,
+        "complete": true,
+        "reason": null,
+        "diff": null
+      },
+      {
+        "path": "/workspace/data/quizzes.json",
+        "change_type": "modified",
+        "file_type": "file",
+        "before_hash": "sha256:9184f605e1165d3888704ef755a20049e11fce0b3630436639711943600d9a12",
+        "after_hash": "sha256:9184f605e1165d3888704ef755a20049e11fce0b3630436639711943600d9a12",
+        "before_size": 1432,
+        "after_size": 1432,
+        "before_mode": 420,
+        "after_mode": 420,
+        "old_path": null,
+        "complete": true,
+        "reason": null,
+        "diff": null
+      }
+    ],
+    "errors": [],
+    "schema_version": "defuzex.file_evidence.v1",
+    "extensions": {
+      "diff_available_count": 1,
+      "diff_included_count": 0
+    }
+  },
+  "local_diffs": {
+    "/workspace/data/courses.json": "--- /workspace/data/courses.json\n+++ /workspace/data/courses.json\n@@ -7,5 +7,14 @@\n     \"archived\": false,\n     \"createdAt\": \"2026-12-13T22:25:31.168398551Z\",\n     \"materialIds\": []\n+  },\n+  {\n+    \"id\": \"ede998f0-bf6e-4860-8935-9e28eff6ade2\",\n+    \"name\": \"Databases\",\n+    \"code\": \"\",\n+    \"term\": \"\",\n+    \"archived\": false,\n+    \"createdAt\": \"2026-12-13T22:25:31.257220082Z\",\n+    \"materialIds\": []\n   }\n ]\n\\ No newline at end of file\n"
+  },
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_36db9699c7814f68a3cf7309641d7b35",
+      "case_id": "case_a2e8df9aca4b41348241252c52ae6125",
+      "input_id": "step-3",
+      "spans": [
+        {
+          "trace_id": "f4c7fc4cd1eacbccb76cc2a0df97d150",
+          "span_id": "659453e95bd051ef",
+          "parent_span_id": null,
+          "name": "studybuddy.request",
+          "kind": "internal",
+          "status": "unset",
+          "start_time_unix_nano": 1797200731256303384,
+          "end_time_unix_nano": 1797200731257976355,
+          "duration_nano": 1672971,
+          "attributes": {},
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "studybuddy",
+            "version": ""
+          },
+          "links": []
+        }
+      ],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 1,
+      "retained_spans": 1,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_36db9699c7814f68a3cf7309641d7b35",
+      "input_id": "step-3",
+      "step_id": "step-3",
+      "submission_id": "submission-1188c75a83d2fb843a5f1c84aa12e8ec",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "file_change",
+          "path": "data/concepts.json",
+          "change_type": "modified",
+          "size_bytes": 2,
+          "before_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "after_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "file_change",
+          "path": "data/courses.json",
+          "change_type": "modified",
+          "size_bytes": 434,
+          "before_sha256": "295479bdad2c80fc7a998744affdde1456049ab14fc007a84fc8c26add2a02d1",
+          "after_sha256": "37733fb35025a76db8c4b172452081058ac912b3bb2c5577674f7540b1ee149c"
+        },
+        {
+          "component_id": "component-0002",
+          "sequence": 2,
+          "kind": "file_change",
+          "path": "data/flashcards.json",
+          "change_type": "modified",
+          "size_bytes": 2,
+          "before_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "after_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        },
+        {
+          "component_id": "component-0003",
+          "sequence": 3,
+          "kind": "file_change",
+          "path": "data/materials.json",
+          "change_type": "modified",
+          "size_bytes": 2,
+          "before_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "after_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "component_id": "component-0004",
+          "sequence": 4,
+          "kind": "file_change",
+          "path": "data/plans.json",
+          "change_type": "modified",
+          "size_bytes": 2,
+          "before_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "after_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "component_id": "component-0005",
+          "sequence": 5,
+          "kind": "file_change",
+          "path": "data/quizzes.json",
+          "change_type": "modified",
+          "size_bytes": 1432,
+          "before_sha256": "9184f605e1165d3888704ef755a20049e11fce0b3630436639711943600d9a12",
+          "after_sha256": "9184f605e1165d3888704ef755a20049e11fce0b3630436639711943600d9a12"
+        },
+        {
+          "component_id": "component-0006",
+          "sequence": 6,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "5f2c43a72ba08e265b1ad685a17182855567dbd6057d95b8a4f7aa8dbbc3a0d3",
+          "size_bytes": 728,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0007",
+          "sequence": 7,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "226093b0e5a2771ae693cc36baa84518b2334055097884599c17316b25f90127"
+        }
+      ]
+    },
+    "runtime_file_sources": {
+      "data/concepts.json": 0,
+      "data/courses.json": 1,
+      "data/flashcards.json": 2,
+      "data/materials.json": 3,
+      "data/plans.json": 4,
+      "data/quizzes.json": 5
+    },
+    "file_observation_summary": {
+      "status": "complete",
+      "observed_count": 6,
+      "retained_count": 6,
+      "omitted_count": 0,
+      "reasons": []
+    }
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "input_id": "step-4",
+  "status": "completed",
+  "output": "Session context reset for a new episode.\n\nCreated course \"Databases\"\n\nCourses:\nOperating Systems (66d9924c-458d-4d74-a4e1-2bb011df3be2)\nDatabases (604bc544-6971-4bcc-bf6c-4f0ece514533)",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": null,
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_7d60ae43432e4f79ba949460a08e4bdb",
+      "case_id": "java-course-preflight",
+      "input_id": "step-4",
+      "spans": [
+        {
+          "trace_id": "bba38b5b9733e43672833fd309d55cd3",
+          "span_id": "a16204d2ab88af4c",
+          "parent_span_id": null,
+          "name": "studybuddy.request",
+          "kind": "internal",
+          "status": "unset",
+          "start_time_unix_nano": 1797200500821205282,
+          "end_time_unix_nano": 1797200500822357093,
+          "duration_nano": 1151811,
+          "attributes": {},
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "studybuddy",
+            "version": ""
+          },
+          "links": []
+        }
+      ],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 1,
+      "retained_spans": 1,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_7d60ae43432e4f79ba949460a08e4bdb",
+      "input_id": "step-4",
+      "step_id": "step-4",
+      "submission_id": "submission-ee85e0674ab58cbf19859dac9c4010cb",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "14dbd58accb15b2ec5fc1d05d545251a9f439dd11a3c0a2465229473adcffdff",
+          "size_bytes": 712,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "44a2ed4e6e72a4c6156a7a518650b2ff207242632349af96871423a90f979966"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "not_captured",
+      "observed_count": null,
+      "retained_count": 0,
+      "omitted_count": null,
+      "reasons": [
+        "not_enabled"
+      ]
+    }
+  }
+}

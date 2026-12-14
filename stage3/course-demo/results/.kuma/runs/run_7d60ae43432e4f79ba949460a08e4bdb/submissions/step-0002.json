@@ -1,0 +1,121 @@
+{
+  "input_id": "step-3",
+  "status": "completed",
+  "output": "Score: 1/3 (33%)\n[MISS] Which scheduler can cause the convoy effect? → you: 1; correct: FCFS\n  Explain: For \"Which scheduler can cause the convoy effect?\", the correct answer is \"FCFS\". Your answer was \"1\". Review the related notes and compare key terms.\n[OK] Round Robin is characterized by which parameter? → you: 2; correct: Time quantum\n[MISS] SJF optimizes which metric when runtimes are known? → you: 3; correct: Average waiting time\n  Explain: For \"SJF optimizes which metric when runtimes are known?\", the correct answer is \"Average waiting time\". Your answer was \"3\". Review the related notes and compare key terms.\n\nProgress recorded for the graded quiz; missed concepts are shown above.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": null,
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_7d60ae43432e4f79ba949460a08e4bdb",
+      "case_id": "java-course-preflight",
+      "input_id": "step-3",
+      "spans": [
+        {
+          "trace_id": "558a7e255195382d005beb7191b286ef",
+          "span_id": "b0cab61e0ad4a266",
+          "parent_span_id": null,
+          "name": "studybuddy.request",
+          "kind": "internal",
+          "status": "unset",
+          "start_time_unix_nano": 1797200500810063894,
+          "end_time_unix_nano": 1797200500816526124,
+          "duration_nano": 6462230,
+          "attributes": {},
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "studybuddy",
+            "version": ""
+          },
+          "links": []
+        }
+      ],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 1,
+      "retained_spans": 1,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_7d60ae43432e4f79ba949460a08e4bdb",
+      "input_id": "step-3",
+      "step_id": "step-3",
+      "submission_id": "submission-06721450603a5d799db1478191928912",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "b686a2945295b375b40f05db3661a371fb5385d00bb9dd994ae1f23aa6b8d94d",
+          "size_bytes": 712,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "09b469c30e210e667e7a17c8b0fd112bed6c57b54557a3891adb1fdb45f2db34"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "not_captured",
+      "observed_count": null,
+      "retained_count": 0,
+      "omitted_count": null,
+      "reasons": [
+        "not_enabled"
+      ]
+    }
+  }
+}

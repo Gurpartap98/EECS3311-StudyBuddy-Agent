@@ -1,0 +1,312 @@
+{
+  "input_id": "step-1",
+  "status": "completed",
+  "output": "Created course \"Operating Systems\"",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "complete",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "complete",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": {
+    "complete": true,
+    "scope": "container",
+    "changes": [
+      {
+        "path": "/workspace/data",
+        "change_type": "created",
+        "file_type": "directory",
+        "before_hash": null,
+        "after_hash": null,
+        "before_size": null,
+        "after_size": 4096,
+        "before_mode": null,
+        "after_mode": 493,
+        "old_path": null,
+        "complete": true,
+        "reason": null,
+        "diff": null
+      },
+      {
+        "path": "/workspace/data/concepts.json",
+        "change_type": "created",
+        "file_type": "file",
+        "before_hash": null,
+        "after_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "before_size": null,
+        "after_size": 2,
+        "before_mode": null,
+        "after_mode": 420,
+        "old_path": null,
+        "complete": true,
+        "reason": null,
+        "diff": null
+      },
+      {
+        "path": "/workspace/data/courses.json",
+        "change_type": "created",
+        "file_type": "file",
+        "before_hash": null,
+        "after_hash": "sha256:a86c317a76990ebbf4ffb50a1014e76d50fdcaa6d7bb0745d861b3a565b33690",
+        "before_size": null,
+        "after_size": 222,
+        "before_mode": null,
+        "after_mode": 420,
+        "old_path": null,
+        "complete": true,
+        "reason": null,
+        "diff": null
+      },
+      {
+        "path": "/workspace/data/flashcards.json",
+        "change_type": "created",
+        "file_type": "file",
+        "before_hash": null,
+        "after_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "before_size": null,
+        "after_size": 2,
+        "before_mode": null,
+        "after_mode": 420,
+        "old_path": null,
+        "complete": true,
+        "reason": null,
+        "diff": null
+      },
+      {
+        "path": "/workspace/data/materials.json",
+        "change_type": "created",
+        "file_type": "file",
+        "before_hash": null,
+        "after_hash": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "before_size": null,
+        "after_size": 2,
+        "before_mode": null,
+        "after_mode": 420,
+        "old_path": null,
+        "complete": true,
+        "reason": null,
+        "diff": null
+      },
+      {
+        "path": "/workspace/data/plans.json",
+        "change_type": "created",
+        "file_type": "file",
+        "before_hash": null,
+        "after_hash": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "before_size": null,
+        "after_size": 2,
+        "before_mode": null,
+        "after_mode": 420,
+        "old_path": null,
+        "complete": true,
+        "reason": null,
+        "diff": null
+      },
+      {
+        "path": "/workspace/data/quizzes.json",
+        "change_type": "created",
+        "file_type": "file",
+        "before_hash": null,
+        "after_hash": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "before_size": null,
+        "after_size": 2,
+        "before_mode": null,
+        "after_mode": 420,
+        "old_path": null,
+        "complete": true,
+        "reason": null,
+        "diff": null
+      }
+    ],
+    "errors": [],
+    "schema_version": "defuzex.file_evidence.v1",
+    "extensions": {
+      "diff_available_count": 6,
+      "diff_included_count": 0
+    }
+  },
+  "local_diffs": {
+    "/workspace/data/concepts.json": "--- /dev/null\n+++ /workspace/data/concepts.json\n@@ -0,0 +1 @@\n+{}\n\\ No newline at end of file\n",
+    "/workspace/data/courses.json": "--- /dev/null\n+++ /workspace/data/courses.json\n@@ -0,0 +1,11 @@\n+[\n+  {\n+    \"id\": \"08d1e24a-2900-42f4-b582-641bdfbff020\",\n+    \"name\": \"Operating Systems\",\n+    \"code\": \"\",\n+    \"term\": \"\",\n+    \"archived\": false,\n+    \"createdAt\": \"2026-12-13T23:26:01.093905414Z\",\n+    \"materialIds\": []\n+  }\n+]\n\\ No newline at end of file\n",
+    "/workspace/data/flashcards.json": "--- /dev/null\n+++ /workspace/data/flashcards.json\n@@ -0,0 +1 @@\n+{}\n\\ No newline at end of file\n",
+    "/workspace/data/materials.json": "--- /dev/null\n+++ /workspace/data/materials.json\n@@ -0,0 +1 @@\n+[]\n\\ No newline at end of file\n",
+    "/workspace/data/plans.json": "--- /dev/null\n+++ /workspace/data/plans.json\n@@ -0,0 +1 @@\n+[]\n\\ No newline at end of file\n",
+    "/workspace/data/quizzes.json": "--- /dev/null\n+++ /workspace/data/quizzes.json\n@@ -0,0 +1 @@\n+[]\n\\ No newline at end of file\n"
+  },
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_cddfd7b1c1f945f6895b44abf1c766c7",
+      "case_id": "case_fe8b0fcf9b7a40a29cafd2956e6c9b95",
+      "input_id": "step-1",
+      "spans": [
+        {
+          "trace_id": "7124162d3bbf71519718977c0ed769d3",
+          "span_id": "90652c674efeedc7",
+          "parent_span_id": null,
+          "name": "studybuddy.request",
+          "kind": "internal",
+          "status": "unset",
+          "start_time_unix_nano": 1797204361090435136,
+          "end_time_unix_nano": 1797204361104457061,
+          "duration_nano": 14021925,
+          "attributes": {},
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "studybuddy",
+            "version": ""
+          },
+          "links": []
+        }
+      ],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 1,
+      "retained_spans": 1,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_cddfd7b1c1f945f6895b44abf1c766c7",
+      "input_id": "step-1",
+      "step_id": "step-1",
+      "submission_id": "submission-581619887c1b8c23b1faaca29bcba3d6",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "file_change",
+          "path": "data",
+          "change_type": "created",
+          "size_bytes": 4096
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "file_change",
+          "path": "data/concepts.json",
+          "change_type": "created",
+          "size_bytes": 2,
+          "after_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        },
+        {
+          "component_id": "component-0002",
+          "sequence": 2,
+          "kind": "file_change",
+          "path": "data/courses.json",
+          "change_type": "created",
+          "size_bytes": 222,
+          "after_sha256": "a86c317a76990ebbf4ffb50a1014e76d50fdcaa6d7bb0745d861b3a565b33690"
+        },
+        {
+          "component_id": "component-0003",
+          "sequence": 3,
+          "kind": "file_change",
+          "path": "data/flashcards.json",
+          "change_type": "created",
+          "size_bytes": 2,
+          "after_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        },
+        {
+          "component_id": "component-0004",
+          "sequence": 4,
+          "kind": "file_change",
+          "path": "data/materials.json",
+          "change_type": "created",
+          "size_bytes": 2,
+          "after_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "component_id": "component-0005",
+          "sequence": 5,
+          "kind": "file_change",
+          "path": "data/plans.json",
+          "change_type": "created",
+          "size_bytes": 2,
+          "after_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "component_id": "component-0006",
+          "sequence": 6,
+          "kind": "file_change",
+          "path": "data/quizzes.json",
+          "change_type": "created",
+          "size_bytes": 2,
+          "after_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "component_id": "component-0007",
+          "sequence": 7,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "0346dba09704ebca583ea7eab2c037ee87b29f04b3de59c4b1bffd779cc18b5a",
+          "size_bytes": 729,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0008",
+          "sequence": 8,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "876735e29809c8183c53df0db1b077244355d0353423bba815e94a171c46fba4"
+        }
+      ]
+    },
+    "runtime_file_sources": {
+      "data": 0,
+      "data/concepts.json": 1,
+      "data/courses.json": 2,
+      "data/flashcards.json": 3,
+      "data/materials.json": 4,
+      "data/plans.json": 5,
+      "data/quizzes.json": 6
+    },
+    "file_observation_summary": {
+      "status": "complete",
+      "observed_count": 7,
+      "retained_count": 7,
+      "omitted_count": 0,
+      "reasons": []
+    }
+  }
+}
