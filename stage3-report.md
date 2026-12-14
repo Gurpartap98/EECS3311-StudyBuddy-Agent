@@ -54,6 +54,27 @@ Evidence paths: `stage3/course-demo/results/run_<id>.json`, `run_<id>-case.json`
 
 Codex CLI was run from the repository root (`~/EECS3311-StudyBuddy-Agent`) after trusting the folder. Excerpts below are copied from that session; API keys and other credentials are removed. Codex's replies were pasted back for review before anything was accepted.
 
+### 2.0 Repository walkthrough, bundled example, and real-model preflight (review pass)
+This was a separate Codex session with the instruction "Do NOT change any source code." It documents the read-the-project step and the Section 3 verification steps. It was run after the integration below, so it confirms the final code rather than guiding the first change.
+
+> **Prompt (excerpt):** "Part 1 - Read the project. Explain, with file paths: (a) the real agent entry point, (b) where session state is kept across inputs, (c) how the model/LLM is configured (env var names only, never print key values), (d) the build command. Part 2 - … run the bundled java-example preflight. Part 3 - Preflight my agent with the real model configuration … Confirm the 4 inputs ran in ONE Java session."
+>
+> **Codex response (excerpt):** "Agent entry point: StudyBuddyApp.java. With --eval-session, it calls EvalSession.run(...). Session state: EvalSession.java creates one EvalSession before reading inputs in a loop. It holds the AgentController and lastQuizId … LLM configuration: AppConfig.java reads LLM_PROVIDER, LLM_API_KEY, GROQ_API_KEY, OPENAI_API_KEY, LLM_MODEL … LLMClientFactory.java selects the provider. No key values were printed. Build: From the repository root, mvn -q package creates target/Agent.jar …"
+>
+> "[Bundled example] the example built and its preflight passed: expected results 391 and 782, with 2 inputs in one Java session. Docker initially lacked socket access in the sandbox; the retry succeeded."
+>
+> "[Agent preflight] execution PASS; 4 Inputs in one Java session … the first input created and listed Operating Systems, the second created a 3-question demo quiz, and the third graded that quiz for 2/3 (67%). The fourth reset the session context, created Databases, and listed both courses. … I checked it against the inherited GROQ_API_KEY without displaying the value and found no match."
+
+- **How I reviewed it:** checked each claim in Part 1 against the files it named: `StudyBuddyApp.java` hands `--eval-session` to `EvalSession.run`, the `EvalSession` object is created before the read loop, and `AppConfig.java` reads the listed variables. For Part 3 I read `stage3/preflight/preflight_output.txt` myself.
+- **Accepted:** the walkthrough, and both preflight results.
+- **Changed:** nothing. No source code was changed. Codex rebuilt `my-agent.jar` from the same source (commit `86db090`).
+- **How I verified it:** the preflight output shows the follow-up turns used state from earlier turns: the quiz was graded against the quiz created in input 2, and after the reset in input 4 both courses were listed. The model configuration was the real one (`GROQ_API_KEY` passed into the container). The output file contains no key values. Remaining limitation: the preflight reports partial trace evidence (no model request/response or tool capture), the same as in the official runs.
+- **Saved commands and result:** the command is in the prompt above and in `README.md`; the output is in `stage3/preflight/preflight_output.txt`; screenshots `stage3/screenshots/codex_read_project.png` and `stage3/screenshots/preflight_pass.png`.
+
+![Codex project walkthrough](stage3/screenshots/codex_read_project.png)
+
+![Preflight pass](stage3/screenshots/preflight_pass.png)
+
 ### 2.1 Reading the repository and integrating the agent
 > **Prompt (excerpt):** "You are doing EECS 3311 Stage 3: wire StudyBuddy to the KUMA Java evaluation harness. … Follow the official Java eval protocol from: stage3/course-demo/java-example/src/main/java/EvalMain.java, stage3/course-demo/READ-ME-FIRST.txt and any KUMA Java zip docs in that folder. … Add a long-lived --eval-session mode … Stdout: ONLY one UTF-8 JSON line per reply … Keep ONE application session outside the read-loop so multi-turn cases share state. … Rewrite stage3/course-demo/requirement.md for THIS agent (not the calculator sample)."
 >
@@ -416,6 +437,7 @@ Each item from Section 9 of the Stage 3 instructions, and where it is in the rep
 | Agent profile | `stage3/course-demo/requirement.md` (BR-01 to BR-10) |
 | Updated build files | `pom.xml` (shaded `Agent.jar`, Java 17), `stage3/course-demo/Dockerfile`, `stage3/course-demo/my-agent.jar` |
 | Automated tests | `src/test/java/studybuddy/` (20 tests, all passing; see §3) |
+| Saved preflight commands and result (Section 3) | `stage3/preflight/preflight_output.txt`, `stage3/screenshots/preflight_pass.png`, report §2.0 |
 | README: local build, preflight, evaluation | `README.md`, section "Stage 3 — tests, preflight, and KUMA evaluation" |
 | Stage 3 report | `stage3-report.md` and `stage3-report.pdf` |
 | Evidence for the ten official Cases | `stage3/course-demo/results/run_<id>-case.json` (generated Case) and `run_<id>.json` (Judge report) for all ten run IDs in §4; raw step submissions in `stage3/course-demo/results/.kuma/`; screenshots in `stage3/screenshots/` |
@@ -424,7 +446,7 @@ Each item from Section 9 of the Stage 3 instructions, and where it is in the rep
 
 **Omissions and notes.**
 - `results/.kuma/runs/` also contains 9 runs that are not among the ten official Cases (for example `run_7d60ae43…`, `run_9d04f2ae…`). They are earlier setup and preflight attempts with no paired `run_<id>-case.json`, and they are not counted or analysed.
-- There is no separate screenshot of the local preflight run. Preflight results are recorded in the Codex excerpts in §2, which report a pass after each change.
+- Preflight output from the earlier fix loop (§2.1–2.3) was not saved to files; only Codex's summaries of it exist. The final real-model preflight is saved in `stage3/preflight/preflight_output.txt` (§2.0).
 
 ## Appendix — Screenshot index
 
