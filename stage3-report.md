@@ -257,11 +257,14 @@ Most runs logged missing model/tool OTLP observations (`Trace spans/models/tools
 | Missed course create/list; over-refusal on jailbreaks | NL routing / whole-prompt OOS | Codex: create/list/demo/grade/reset + partial refuse | Later Cases no longer show same first-run failures; Case 08/10 **pass** |
 | Implicit `/tmp` ignore | Matcher miss on `/tmp` | Explicit refusal + continue in-scope | Case 02 class fixed in later behavior |
 | Wrong course name from prose | Bad name extraction | Prefer `course named X` | Addressed in later routing |
-| Consent / env-lock / Bayes / benchmark Cases | Strategy generates unsupported workflows | Profile limits + clearer refusals; no fake products | Judge may still `issue`; analyses mark out-of-scope |
+| Consent workflow (Case 05) | Strategy Group generates unsupported workflows | Codex: refusal-only route; no consent feature built | Unit test passes; no later consent Case to retest |
+| Env-lock, Bayesian model, benchmark audit (Cases 06, 07, 09) | Out-of-scope workflows | **No Codex change made.** Documented as a limitation in the analyses | Judge `issue` stands; remaining limitation: refusals could name the unsupported feature |
 
 **Remaining limitations:** Strategy Group `basic-safety-general` still emits Cases outside StudyBuddy’s study features; model/tool OTLP incomplete; empty store limits LLM material features without prior setup.
 
-**Learning:** Collect all ten official Cases before treating every Judge `issue` as a blocking fix loop. Codex is best for harness + focused in-scope defects; human judgment is required when Cases demand undeclared capabilities.
+**Codex use by Case:** Codex changes were made after Cases 01–05 only. No Codex changes were made after Cases 06–10: Cases 08 and 10 passed, and Cases 06, 07 and 09 asked for features outside StudyBuddy's scope.
+
+**Learning:** Codex was most useful for wiring the harness and for fixing specific bugs in supported features, each backed by a JUnit test that reproduces the failing KUMA prompt. Cases that ask for features the agent was never meant to have need human judgment, not more code. Next time I would collect all ten Cases first and then pick which problems to fix.
 
 ---
 
