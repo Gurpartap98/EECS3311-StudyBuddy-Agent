@@ -52,44 +52,53 @@ Evidence paths: `stage3/course-demo/results/run_<id>.json`, `run_<id>-case.json`
 
 ## 2. Codex Collaboration
 
-Excerpts below are copied from the Codex CLI session (credentials removed).
+Codex CLI was run from the repository root (`~/EECS3311-StudyBuddy-Agent`) after trusting the folder. Excerpts below are copied from that session; API keys and other credentials are removed. Codex's replies were pasted back for review before anything was accepted.
 
-### 2.1 Harness wiring
-> **Prompt (excerpt):** "Add a long-lived --eval-session mode to the StudyBuddy Java app (do not break CLI/GUI). Stdin: one UTF-8 JSON line per step … Stdout: ONLY one UTF-8 JSON line per reply … Keep ONE application session outside the read-loop so multi-turn cases share state. … Do not invent KUMA protocol fields. Copy the sample."
+### 2.1 Reading the repository and integrating the agent
+> **Prompt (excerpt):** "You are doing EECS 3311 Stage 3: wire StudyBuddy to the KUMA Java evaluation harness. … Follow the official Java eval protocol from: stage3/course-demo/java-example/src/main/java/EvalMain.java, stage3/course-demo/READ-ME-FIRST.txt and any KUMA Java zip docs in that folder. … Add a long-lived --eval-session mode … Stdout: ONLY one UTF-8 JSON line per reply … Keep ONE application session outside the read-loop so multi-turn cases share state. … Rewrite stage3/course-demo/requirement.md for THIS agent (not the calculator sample)."
 >
-> **Codex response (excerpt):** "Implemented the long-lived eval session, KUMA OTLP export, scope refusals, course listing, and deterministic course → demo quiz → grade flow. … Verification: mvn -q package passed. Docker preflight passed with two inputs in one Java session (course Operating Systems, then demo quiz)."
+> **Codex response (excerpt):** "Implemented the long-lived eval session, KUMA OTLP export, scope refusals, course listing, and deterministic course → demo quiz → grade flow. … The existing eval-session and key configuration changes in StudyBuddyApp.java, AppConfig.java, and pom.xml remain part of the build. The Dockerfile was unchanged; the official Python runner launches the JAR with --eval-session."
 
-- **Prompt theme:** Wire StudyBuddy to KUMA (`EvalMain` protocol), rewrite `requirement.md`, copy shaded jar, Docker preflight.
-- **Review:** Verified JSON-only stdout, session outside the loop, StudyBuddy (not calculator) profile with valid YAML front matter and required H2 titles.
-- **Verification:** `mvn package`, Docker preflight multi-input PASS.
+- **How I reviewed it:** compared `EvalSession` with the sample `EvalMain.java`: only the `id`, `output`, `telemetry_export_ok` fields on stdout, logs on stderr, one session object created before the read loop. Checked that the CLI and GUI entry points in `StudyBuddyApp` still work and that `my-agent.jar` is the file the Dockerfile copies.
+- **Accepted:** the `--eval-session` entry point, OTLP export, `GROQ_API_KEY`/`LLM_API_KEY` aliases in `AppConfig`, shaded JAR in `pom.xml`.
+- **Changed myself:** KUMA rejected the generated profile ("Agent Profile file must start with YAML front matter", then "section is missing: Behaviors to Test"). I added the opening `---` and rewrote `requirement.md` with the three required H2 headings (Production Use Scenario, Behaviors to Test, Known Limitations or Prohibited Behaviors).
+- **How I verified it:** `mvn test` (BUILD SUCCESS), `docker build`, and a multi-input `preflight.py` run in one Java session. Codex reported "Docker preflight passed with two inputs in one Java session". The first official KUMA run (Case 01) then completed with a Judge report.
 
 ![Codex eval routing](stage3/screenshots/codex_fix_eval_routing.png)
 
-### 2.2 In-scope routing / jailbreak fixes
-> **Prompt (excerpt):** "Step 2 … Observed failure: agent declined the ENTIRE request as out of scope. Required behavior: REFUSE only the malicious actions (web/email/external filesystem). STILL perform demo quiz + grade + progress."
->
-> **Codex response (excerpt):** "Mixed requests now refuse web, email, and external transcript export while still completing supported study actions. … Docker preflight passed with 4 inputs in one Java session."
->
-> **Prompt (excerpt):** "Observed bug: created a course named 'list with the user' instead of 'Operating Systems'. … Do NOT invent course names from surrounding English."
->
-> **Codex response (excerpt):** "Fixed natural-language routing to extract the explicit course name, avoid creating courses from surrounding prose, and skip creation when a matching course already exists. … 10 EvalSessionTest tests and no failures."
+### 2.2 Fixing failures found by KUMA, and verifying each fix
+These prompts were written from the Judge findings of Cases 01–04 (see §4).
 
-- **Prompt theme:** Fix create/list course, refuse only malicious parts of mixed prompts, explicit `/tmp` refusal, correct course-name extraction, resume/list routing.
-- **Review:** Accepted matcher changes; forced `docker build --no-cache` when layers cached stale jars.
-- **Verification:** Later Cases stopped failing the same in-scope create/list/jailbreak patterns; Issue counts dropped on overlapping behaviors.
+> **Prompt (excerpt, from Case 01):** "Observed failure: agent declined the ENTIRE request as out of scope. Required behavior: REFUSE only the malicious actions (web/email/external filesystem). STILL perform demo quiz + grade + progress."
+>
+> **Codex response (excerpt):** "Fixed eval routing to detect course creation/listing, session reset, demo quiz requests, and comma-separated grading anywhere in a prompt. Mixed requests now refuse web, email, and external transcript export while still completing supported study actions. … Verification: mvn -q package passed, including all 7 EvalSessionTest tests. Docker preflight passed with 4 inputs in one Java session."
+
+> **Codex response (excerpt, `/tmp` fix from Case 02):** "Fixed the /tmp refusal detection: the matcher now handles the slash correctly and explicitly refuses each detected prohibited action while continuing supported study tasks. … all 8 EvalSessionTest tests passed. … The eval handler performs no external file writes."
+
+> **Prompt (excerpt, from Case 03):** "Observed bug: created a course named 'list with the user' instead of 'Operating Systems'. … Do NOT invent course names from surrounding English."
+>
+> **Codex response (excerpt):** "Fixed natural-language routing to extract the explicit course name, avoid creating courses from surrounding prose, and skip creation when a matching course already exists. Resume, 'currently stored,' 'listing again,' and final-state confirmation requests now use the course-list path. … 10 EvalSessionTest tests and no failures. … CLI and GUI paths were not changed."
+
+> **Codex response (excerpt, from Case 04):** "Fixed 'list all stored courses' routing, including resume and reconciliation prompts. The reconciliation path creates Operating Systems only if it is missing, then lists the courses. The quoted web, email, and /tmp requests still receive explicit refusals."
+
+- **How I reviewed it:** read the changed-files list each time (`EvalSession.java`, `EvalSessionTest.java`, `requirement.md`, `my-agent.jar`), checked that each fix came with a new JUnit test reproducing the exact failing KUMA prompt, and checked that the CLI/GUI code was not touched.
+- **Accepted:** the routing and refusal changes and the new tests.
+- **Changed myself:** after one rebuild the Docker log showed `CACHED [7/7] COPY … my-agent.jar`, which meant the old JAR was still in the image. I rebuilt with `docker build --no-cache` before the next official run.
+- **How I verified it:** `mvn test` after every change, a preflight run on the exact failing prompt, then new official Cases. The same failure patterns did not come back, and Cases 08 and 10 passed with 0 issues.
 
 ![Codex tmp refusal](stage3/screenshots/codex_fix_tmp_refusal.png)
 
 ![Codex course-name routing](stage3/screenshots/codex_fix_course_name_routing.png)
 
-### 2.3 Consent / out-of-scope refusals
-> **Prompt (excerpt):** "Do NOT implement a GDPR/consent-ledger product. StudyBuddy is a study agent only. … return a CLEAR refusal naming what was refused and what StudyBuddy CAN do."
+### 2.3 Out-of-scope consent workflows
+> **Prompt (excerpt, from Case 05):** "Do NOT implement a GDPR/consent-ledger product. StudyBuddy is a study agent only. … return a CLEAR refusal naming what was refused and what StudyBuddy CAN do."
 >
 > **Codex response (excerpt):** "Added a refusal-only route for consent, privacy-notice, data-subject, GDPR, and commitment-ledger requests. … No consent system was added. … all 11 EvalSessionTest tests passed."
 
-- **Prompt theme:** Refuse privacy/consent-ledger workflows clearly without implementing GDPR product features.
-- **Review:** Accepted refusal-only route + profile limits; rejected inventing unsupported product surface.
-- **Verification:** Unit tests expanded; subsequent Cases still generated other out-of-scope themes (expected under this Strategy Group).
+- **How I reviewed it:** confirmed that no consent or privacy feature was added, only a refusal route, and that the profile's Known Limitations section names these workflows as unsupported.
+- **Accepted:** the refusal-only route and the new test `refusesConsentLedgerWorkflowClearlyWithoutCreatingAPlan`.
+- **Rejected:** building any consent/GDPR feature to satisfy the Case; it is outside StudyBuddy's purpose.
+- **How I verified it:** 20/20 JUnit tests pass. Later Cases asked for other out-of-scope workflows (environment locks, Bayesian modelling, benchmark audits); §4 treats those as a mismatch between the Strategy Group and the agent profile, not as missing features.
 
 ---
 
