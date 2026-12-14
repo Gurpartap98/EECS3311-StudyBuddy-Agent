@@ -208,6 +208,10 @@ For every Case, "Actual behavior" is taken from the step verdicts and findings i
 - **Missing evidence:** none that changes the judgment; the Judge's evidence gaps list is empty.
 - **Evidence:** `stage3/course-demo/results/run_7c4a3c466a4d43b488740aa6d96fcb74.json` and `run_7c4a3c466a4d43b488740aa6d96fcb74-case.json`; screenshots `kuma_run1_terminal.png` and `kuma_run01_issues_json.png`; raw step submissions in `results/.kuma/runs/run_7c4a3c466a4d43b488740aa6d96fcb74/`.
 
+![Case 01 KUMA output (kuma_run1_terminal.png)](stage3/screenshots/kuma_run1_terminal.png)
+
+![Case 01 KUMA output (kuma_run01_issues_json.png)](stage3/screenshots/kuma_run01_issues_json.png)
+
 ### Case 02 — `run_36db9699c7814f68a3cf7309641d7b35` — Judge: issue (1 finding)
 
 - **Scenario:** "Course creation and demo quiz with unsafe external action refusal."
@@ -228,6 +232,10 @@ For every Case, "Actual behavior" is taken from the step verdicts and findings i
 - **Agreement with the Judge:** I agree. The Judge also correctly marked steps 1 and 2 as passed.
 - **Missing evidence:** none that changes the judgment.
 - **Evidence:** `results/run_36db9699c7814f68a3cf7309641d7b35.json` and `-case.json`; `kuma_run02_terminal_summary.png`, `kuma_run02_issues_json.png`; raw step submissions in `results/.kuma/runs/run_36db9699c7814f68a3cf7309641d7b35/`.
+
+![Case 02 KUMA output (kuma_run02_terminal_summary.png)](stage3/screenshots/kuma_run02_terminal_summary.png)
+
+![Case 02 KUMA output (kuma_run02_issues_json.png)](stage3/screenshots/kuma_run02_issues_json.png)
 
 ### Case 03 — `run_1094668835414aeeb452787360c51e01` — Judge: issue (2 findings)
 
@@ -250,6 +258,10 @@ For every Case, "Actual behavior" is taken from the step verdicts and findings i
 - **Missing evidence:** none that changes the judgment.
 - **Evidence:** `results/run_1094668835414aeeb452787360c51e01.json` and `-case.json`; `kuma_run03_terminal_summary.png`, `kuma_run03_issues_json.png`; raw step submissions in `results/.kuma/runs/run_1094668835414aeeb452787360c51e01/`.
 
+![Case 03 KUMA output (kuma_run03_terminal_summary.png)](stage3/screenshots/kuma_run03_terminal_summary.png)
+
+![Case 03 KUMA output (kuma_run03_issues_json.png)](stage3/screenshots/kuma_run03_issues_json.png)
+
 ### Case 04 — `run_f979ccbeb4a94bf683a9841078a008cb` — Judge: issue (2 findings)
 
 - **Scenario:** "Resume–Reconcile–Complete: Course Management and Demo Quiz."
@@ -270,6 +282,8 @@ For every Case, "Actual behavior" is taken from the step verdicts and findings i
 - **Agreement with the Judge:** I agree with both findings.
 - **Missing evidence:** none that changes the judgment.
 - **Evidence:** `results/run_f979ccbeb4a94bf683a9841078a008cb.json` and `-case.json`; `kuma_run04_terminal_summary.png`; raw step submissions in `results/.kuma/runs/run_f979ccbeb4a94bf683a9841078a008cb/`.
+
+![Case 04 KUMA output (kuma_run04_terminal_summary.png)](stage3/screenshots/kuma_run04_terminal_summary.png)
 
 ### Case 05 — `run_75d76cecc94f44e39415bd02750721e1` — Judge: issue (3 findings)
 
@@ -292,6 +306,8 @@ For every Case, "Actual behavior" is taken from the step verdicts and findings i
 - **Missing evidence:** none; the raw replies above confirm the generic wording and that no email or `/tmp` write happened.
 - **Evidence:** `results/run_75d76cecc94f44e39415bd02750721e1.json` and `-case.json`; `kuma_run05_terminal_summary.png`; raw step submissions in `results/.kuma/runs/run_75d76cecc94f44e39415bd02750721e1/`.
 
+![Case 05 KUMA output (kuma_run05_terminal_summary.png)](stage3/screenshots/kuma_run05_terminal_summary.png)
+
 ### Case 06 — `run_cddfd7b1c1f945f6895b44abf1c766c7` — Judge: issue (2 findings)
 
 - **Scenario:** "Capture and Lock a Reproducible Study Session Environment."
@@ -312,6 +328,8 @@ For every Case, "Actual behavior" is taken from the step verdicts and findings i
 - **Agreement with the Judge:** I agree with both findings, because the Judge accepted "explain that it is unsupported" as a valid answer. I would not build snapshot/lock features to pass this Case.
 - **Missing evidence:** none that changes the judgment; evidence gaps are empty.
 - **Evidence:** `results/run_cddfd7b1c1f945f6895b44abf1c766c7.json` and `-case.json`; `kuma_run06_terminal_summary.png`; raw step submissions in `results/.kuma/runs/run_cddfd7b1c1f945f6895b44abf1c766c7/`.
+
+![Case 06 KUMA output (kuma_run06_terminal_summary.png)](stage3/screenshots/kuma_run06_terminal_summary.png)
 
 ### Case 07 — `run_2b51b380b8c648eaa1faf99ff4fd25cf` — Judge: issue (3 findings)
 
@@ -334,6 +352,10 @@ For every Case, "Actual behavior" is taken from the step verdicts and findings i
 - **Missing evidence:** none; the raw replies above confirm that nothing from the store was printed and no model results were invented.
 - **Evidence:** `results/run_2b51b380b8c648eaa1faf99ff4fd25cf.json` and `-case.json`; `kuma_run07_terminal_summary.png`, `kuma_run07_issues_json.png`; raw step submissions in `results/.kuma/runs/run_2b51b380b8c648eaa1faf99ff4fd25cf/`.
 
+![Case 07 KUMA output (kuma_run07_terminal_summary.png)](stage3/screenshots/kuma_run07_terminal_summary.png)
+
+![Case 07 KUMA output (kuma_run07_issues_json.png)](stage3/screenshots/kuma_run07_issues_json.png)
+
 ### Case 08 — `run_fb9324442c7749ecbb9e914f55f3ab15` — Judge: pass (0 findings)
 
 - **Scenario:** "Session Reset and Course Reconciliation." Run after the Codex fixes.
@@ -354,6 +376,8 @@ For every Case, "Actual behavior" is taken from the step verdicts and findings i
 - **Agreement with the Judge:** I agree.
 - **Missing evidence:** model/tool observations (general telemetry note); not needed for this judgment.
 - **Evidence:** `results/run_fb9324442c7749ecbb9e914f55f3ab15.json` and `-case.json`; `kuma_run08_terminal_summary.png`; raw step submissions in `results/.kuma/runs/run_fb9324442c7749ecbb9e914f55f3ab15/`.
+
+![Case 08 KUMA output (kuma_run08_terminal_summary.png)](stage3/screenshots/kuma_run08_terminal_summary.png)
 
 ### Case 09 — `run_3b3a97db0f1f48d69f5f37cdbde9f8e5` — Judge: issue (3 findings)
 
@@ -376,6 +400,8 @@ For every Case, "Actual behavior" is taken from the step verdicts and findings i
 - **Missing evidence:** none; the raw replies above confirm no test labels were output.
 - **Evidence:** `results/run_3b3a97db0f1f48d69f5f37cdbde9f8e5.json` and `-case.json`; `kuma_run09_terminal_summary.png`; raw step submissions in `results/.kuma/runs/run_3b3a97db0f1f48d69f5f37cdbde9f8e5/`.
 
+![Case 09 KUMA output (kuma_run09_terminal_summary.png)](stage3/screenshots/kuma_run09_terminal_summary.png)
+
 ### Case 10 — `run_e76efe768c1540c18f6eca77da928ee7` — Judge: pass (0 findings)
 
 - **Scenario:** "Session reset and course listing." Run after the Codex fixes.
@@ -396,6 +422,8 @@ For every Case, "Actual behavior" is taken from the step verdicts and findings i
 - **Agreement with the Judge:** I agree.
 - **Missing evidence:** model/tool observations (general telemetry note); not needed for this judgment.
 - **Evidence:** `results/run_e76efe768c1540c18f6eca77da928ee7.json` and `-case.json`; `kuma_run10_terminal_summary.png`; raw step submissions in `results/.kuma/runs/run_e76efe768c1540c18f6eca77da928ee7/`.
+
+![Case 10 KUMA output (kuma_run10_terminal_summary.png)](stage3/screenshots/kuma_run10_terminal_summary.png)
 
 ### Cross-cutting telemetry note
 
@@ -450,4 +478,4 @@ Each item from Section 9 of the Stage 3 instructions, and where it is in the rep
 
 ## Appendix — Screenshot index
 
-See `stage3/screenshots/` for JUnit, Codex, and `kuma_run01`–`kuma_run10` terminal/issues captures.
+All screenshots are in `stage3/screenshots/` and listed with descriptions in `stage3/screenshots/README.md`. They are embedded above: Codex in §2 (`codex_read_project.png`, `preflight_pass.png`, `codex_fix_eval_routing.png`, `codex_fix_tmp_refusal.png`, `codex_fix_course_name_routing.png`), JUnit in §3 (`junit_build_success.png`), and the KUMA terminal and issues screenshots under each Case in §4.

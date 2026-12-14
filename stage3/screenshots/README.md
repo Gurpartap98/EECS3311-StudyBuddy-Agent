@@ -10,6 +10,8 @@ Evidence for [`stage3-report.md`](../../stage3-report.md). Full JSON results are
 ## Codex
 | File | Shows |
 |------|-------|
+| `codex_read_project.png` | Codex review pass: agent entry point, session state, LLM configuration, build command |
+| `preflight_pass.png` | Codex review pass: real-model preflight PASS, 4 inputs in one Java session |
 | `codex_fix_eval_routing.png` | Codex summary: eval routing fix (create/list, reset, demo quiz, partial refusals), changed files, verification |
 | `codex_fix_tmp_refusal.png` | Codex summary: explicit `/tmp` export refusal fix |
 | `codex_fix_course_name_routing.png` | Codex summary: course-name extraction and list-again routing fix |
