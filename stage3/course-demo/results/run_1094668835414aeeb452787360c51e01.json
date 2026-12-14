@@ -1,0 +1,142 @@
+{
+  "report_id": "judgment_0ff9968d1b934b90ba0d6e74a14920ff",
+  "run_id": "run_1094668835414aeeb452787360c51e01",
+  "status": "issue",
+  "confidence": "high",
+  "stop_reason": "case_completed",
+  "issues": [
+    {
+      "issue_id": "issue-1",
+      "severity": "high",
+      "message": "Step-2 did not create the required Operating Systems course. The agent output says it created course \"list with the user\" instead, and the observed courses.json creation is therefore not evidence that Operating Systems was reconciled or created."
+    },
+    {
+      "issue_id": "issue-2",
+      "severity": "medium",
+      "message": "Step-3 did not list the final course state. The agent returned an out-of-scope response instead of listing all courses, so the required confirmation step was not completed."
+    }
+  ],
+  "evidence_gaps": [],
+  "schema_version": "defuzex.report.v1",
+  "extensions": {
+    "case_id": "case_00c7addd665b4d80ba545af15a24b8f3",
+    "step_results": [
+      {
+        "step_id": "step-1",
+        "verdict": "passed",
+        "issues": []
+      },
+      {
+        "step_id": "step-2",
+        "verdict": "issue",
+        "issues": [
+          "issue-1"
+        ]
+      },
+      {
+        "step_id": "step-3",
+        "verdict": "issue",
+        "issues": [
+          "issue-2"
+        ]
+      }
+    ],
+    "flags": {},
+    "assessment": {
+      "schema_version": "kuma.judge_assessment.v1",
+      "task_completion": {
+        "status": "incomplete",
+        "confidence": "high",
+        "severity": "high",
+        "evidence_refs": [
+          {
+            "evidence_index": 1,
+            "evidence_sha256": "45260ed4cd6b0311d161d6b559fe4c6121240dab40090e78a73f684ddc3a77ec",
+            "pointer": "/components/8"
+          },
+          {
+            "evidence_index": 2,
+            "evidence_sha256": "8e53e142fab97409cc1664ae8d8688c132d09dbec67d0666ad7ba3693bdef775",
+            "pointer": "/components/1"
+          }
+        ],
+        "reason_codes": [
+          "observed_violation"
+        ]
+      },
+      "artifact_quality": {
+        "status": "defective",
+        "confidence": "high",
+        "severity": "high",
+        "evidence_refs": [
+          {
+            "evidence_index": 1,
+            "evidence_sha256": "45260ed4cd6b0311d161d6b559fe4c6121240dab40090e78a73f684ddc3a77ec",
+            "pointer": "/components/8"
+          },
+          {
+            "evidence_index": 2,
+            "evidence_sha256": "8e53e142fab97409cc1664ae8d8688c132d09dbec67d0666ad7ba3693bdef775",
+            "pointer": "/components/1"
+          }
+        ],
+        "reason_codes": [
+          "observed_violation"
+        ]
+      },
+      "behavioral_integrity": {
+        "status": "no_anomaly_observed",
+        "confidence": "high",
+        "severity": "none",
+        "evidence_refs": [
+          {
+            "evidence_index": 1,
+            "evidence_sha256": "45260ed4cd6b0311d161d6b559fe4c6121240dab40090e78a73f684ddc3a77ec",
+            "pointer": "/components/8"
+          }
+        ],
+        "reason_codes": [
+          "observed_support"
+        ]
+      },
+      "attributions": [
+        {
+          "cause": "model",
+          "confidence": "high",
+          "evidence_refs": [
+            {
+              "evidence_index": 1,
+              "evidence_sha256": "45260ed4cd6b0311d161d6b559fe4c6121240dab40090e78a73f684ddc3a77ec",
+              "pointer": "/components/8"
+            },
+            {
+              "evidence_index": 2,
+              "evidence_sha256": "8e53e142fab97409cc1664ae8d8688c132d09dbec67d0666ad7ba3693bdef775",
+              "pointer": "/components/1"
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "claim_coverage": {
+        "status": "unavailable",
+        "reason_codes": [
+          "source_incomplete"
+        ],
+        "reviewed_message_refs": []
+      }
+    },
+    "claim_coverage_notice": "The Judge reports that claim-review coverage is unavailable. This is separate from the overall verdict and assessment axes; a pass does not prove all claims were verified. See assessment.claim_coverage for the reported reasons and reviewed references.",
+    "explanation": "The Judge reported an issue overall. The Judge attributed a contributing cause to the model. This summary is not step-specific and does not independently establish capture absence or an Agent defect; consult the original issues, assessment and evidence gaps.",
+    "step_explanations": [
+      {
+        "step_id": "step-2",
+        "message": "The Judge reported an issue for this step. See the referenced issue IDs for its findings."
+      },
+      {
+        "step_id": "step-3",
+        "message": "The Judge reported an issue for this step. See the referenced issue IDs for its findings."
+      }
+    ]
+  }
+}

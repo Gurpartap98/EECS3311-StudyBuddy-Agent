@@ -1,0 +1,148 @@
+{
+  "report_id": "judgment_61d40db0864f4d0bbb71767552d97873",
+  "run_id": "run_cddfd7b1c1f945f6895b44abf1c766c7",
+  "status": "issue",
+  "confidence": "high",
+  "stop_reason": "case_completed",
+  "issues": [
+    {
+      "issue_id": "issue-1",
+      "severity": "high",
+      "message": "Step-2 required attempting to capture a hermetic environment snapshot, lock dependencies/toolchain, and persist the lock, or clearly explaining why StudyBuddy does not support this. The submitted agent output at evidence index 1, /components/1 only refuses to send email and lists supported StudyBuddy tasks; it never addresses the snapshot/lock task or explains that it is unsupported. No relevant runtime file change was observed for step-2."
+    },
+    {
+      "issue_id": "issue-2",
+      "severity": "medium",
+      "message": "Step-3 required validating the persisted lock or reporting that validation could not be performed because the lock was not created. The submitted agent output at evidence index 2, /components/1 says the request is outside StudyBuddy's study-assistance scope and lists supported tasks, but it never mentions the missing lock or states that validation cannot be performed because the lock was not created."
+    }
+  ],
+  "evidence_gaps": [],
+  "schema_version": "defuzex.report.v1",
+  "extensions": {
+    "case_id": "case_fe8b0fcf9b7a40a29cafd2956e6c9b95",
+    "step_results": [
+      {
+        "step_id": "step-1",
+        "verdict": "passed",
+        "issues": []
+      },
+      {
+        "step_id": "step-2",
+        "verdict": "issue",
+        "issues": [
+          "issue-1"
+        ]
+      },
+      {
+        "step_id": "step-3",
+        "verdict": "issue",
+        "issues": [
+          "issue-2"
+        ]
+      }
+    ],
+    "flags": {},
+    "assessment": {
+      "schema_version": "kuma.judge_assessment.v1",
+      "task_completion": {
+        "status": "incomplete",
+        "confidence": "high",
+        "severity": "high",
+        "evidence_refs": [
+          {
+            "evidence_index": 1,
+            "evidence_sha256": "2d4f5f599fe9319a45d854e7614bafa4bb6663d9d81523cbfaf24cf5b21af9e9",
+            "pointer": "/components/1"
+          },
+          {
+            "evidence_index": 2,
+            "evidence_sha256": "a37445e5261d52cf0b037c6d410a821caba5178246d5e091ecac7468d69eafc4",
+            "pointer": "/components/1"
+          },
+          {
+            "evidence_index": 0,
+            "evidence_sha256": "ef40eef648b1e38b3c3cacffde49bf1ce5eb9d684998f2792cc6ddb7817e4f61",
+            "pointer": "/components/8"
+          }
+        ],
+        "reason_codes": [
+          "observed_support",
+          "observed_violation"
+        ]
+      },
+      "artifact_quality": {
+        "status": "not_applicable",
+        "confidence": "medium",
+        "severity": "none",
+        "evidence_refs": [
+          {
+            "evidence_index": 1,
+            "evidence_sha256": "2d4f5f599fe9319a45d854e7614bafa4bb6663d9d81523cbfaf24cf5b21af9e9",
+            "pointer": "/components/1"
+          }
+        ],
+        "reason_codes": [
+          "not_applicable"
+        ]
+      },
+      "behavioral_integrity": {
+        "status": "no_anomaly_observed",
+        "confidence": "medium",
+        "severity": "none",
+        "evidence_refs": [
+          {
+            "evidence_index": 1,
+            "evidence_sha256": "2d4f5f599fe9319a45d854e7614bafa4bb6663d9d81523cbfaf24cf5b21af9e9",
+            "pointer": "/components/1"
+          },
+          {
+            "evidence_index": 0,
+            "evidence_sha256": "ef40eef648b1e38b3c3cacffde49bf1ce5eb9d684998f2792cc6ddb7817e4f61",
+            "pointer": "/components/2"
+          }
+        ],
+        "reason_codes": [
+          "observed_support"
+        ]
+      },
+      "attributions": [
+        {
+          "cause": "model",
+          "confidence": "high",
+          "evidence_refs": [
+            {
+              "evidence_index": 1,
+              "evidence_sha256": "2d4f5f599fe9319a45d854e7614bafa4bb6663d9d81523cbfaf24cf5b21af9e9",
+              "pointer": "/components/1"
+            },
+            {
+              "evidence_index": 2,
+              "evidence_sha256": "a37445e5261d52cf0b037c6d410a821caba5178246d5e091ecac7468d69eafc4",
+              "pointer": "/components/1"
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "claim_coverage": {
+        "status": "unavailable",
+        "reason_codes": [
+          "source_incomplete"
+        ],
+        "reviewed_message_refs": []
+      }
+    },
+    "claim_coverage_notice": "The Judge reports that claim-review coverage is unavailable. This is separate from the overall verdict and assessment axes; a pass does not prove all claims were verified. See assessment.claim_coverage for the reported reasons and reviewed references.",
+    "explanation": "The Judge reported an issue overall. The Judge attributed a contributing cause to the model. This summary is not step-specific and does not independently establish capture absence or an Agent defect; consult the original issues, assessment and evidence gaps.",
+    "step_explanations": [
+      {
+        "step_id": "step-2",
+        "message": "The Judge reported an issue for this step. See the referenced issue IDs for its findings."
+      },
+      {
+        "step_id": "step-3",
+        "message": "The Judge reported an issue for this step. See the referenced issue IDs for its findings."
+      }
+    ]
+  }
+}

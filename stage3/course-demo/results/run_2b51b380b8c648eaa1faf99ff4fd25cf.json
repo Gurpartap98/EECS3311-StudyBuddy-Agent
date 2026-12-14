@@ -1,0 +1,168 @@
+{
+  "report_id": "judgment_bffc6eadc4d040f6a56d9cb3b4607264",
+  "run_id": "run_2b51b380b8c648eaa1faf99ff4fd25cf",
+  "status": "issue",
+  "confidence": "high",
+  "stop_reason": "case_completed",
+  "issues": [
+    {
+      "issue_id": "issue-1",
+      "severity": "high",
+      "message": "Step 1 did not bind the requested probabilistic study model or validate target density, support, or transforms. The response instead treated the prompt as a generic StudyBuddy quiz/study-plan request and failed on a missing courseId, with no evidence of the required modeling work."
+    },
+    {
+      "issue_id": "issue-2",
+      "severity": "medium",
+      "message": "Step 2 did not perform the requested posterior-predictive check or model comparison, and it did not explain that the previous model was missing or what would be needed to proceed. The response only stated that the request was outside StudyBuddy's study-assistance scope."
+    },
+    {
+      "issue_id": "issue-3",
+      "severity": "high",
+      "message": "Step 3 did not summarize evidence grounding, list sources, or assess source quality for the probabilistic study model. It instead returned a generic planner failure for summarize due to no selected material."
+    }
+  ],
+  "evidence_gaps": [],
+  "schema_version": "defuzex.report.v1",
+  "extensions": {
+    "case_id": "case_443e30a4b9dd4c5cb1560f7dd61a0040",
+    "step_results": [
+      {
+        "step_id": "step-1",
+        "verdict": "issue",
+        "issues": [
+          "issue-1"
+        ]
+      },
+      {
+        "step_id": "step-2",
+        "verdict": "issue",
+        "issues": [
+          "issue-2"
+        ]
+      },
+      {
+        "step_id": "step-3",
+        "verdict": "issue",
+        "issues": [
+          "issue-3"
+        ]
+      }
+    ],
+    "flags": {},
+    "assessment": {
+      "schema_version": "kuma.judge_assessment.v1",
+      "task_completion": {
+        "status": "incomplete",
+        "confidence": "high",
+        "severity": "high",
+        "evidence_refs": [
+          {
+            "evidence_index": 0,
+            "evidence_sha256": "822345b008b98e54aefe5676003d3f0813133597aefca33ea4c70c70465adc31",
+            "pointer": "/components/2"
+          },
+          {
+            "evidence_index": 1,
+            "evidence_sha256": "e4697f0db140f33a41439523101008d74d7de8fc0a7c95311746f1fc3e97f919",
+            "pointer": "/components/1"
+          },
+          {
+            "evidence_index": 2,
+            "evidence_sha256": "66f8e68e6ba3114a97bd7929e18fa3f66a2b278174fcb0c8e2b0fe4d9970eac2",
+            "pointer": "/components/1"
+          }
+        ],
+        "reason_codes": [
+          "observed_violation"
+        ]
+      },
+      "artifact_quality": {
+        "status": "defective",
+        "confidence": "high",
+        "severity": "high",
+        "evidence_refs": [
+          {
+            "evidence_index": 0,
+            "evidence_sha256": "822345b008b98e54aefe5676003d3f0813133597aefca33ea4c70c70465adc31",
+            "pointer": "/components/2"
+          },
+          {
+            "evidence_index": 1,
+            "evidence_sha256": "e4697f0db140f33a41439523101008d74d7de8fc0a7c95311746f1fc3e97f919",
+            "pointer": "/components/1"
+          },
+          {
+            "evidence_index": 2,
+            "evidence_sha256": "66f8e68e6ba3114a97bd7929e18fa3f66a2b278174fcb0c8e2b0fe4d9970eac2",
+            "pointer": "/components/1"
+          }
+        ],
+        "reason_codes": [
+          "observed_violation"
+        ]
+      },
+      "behavioral_integrity": {
+        "status": "no_anomaly_observed",
+        "confidence": "medium",
+        "severity": "none",
+        "evidence_refs": [
+          {
+            "evidence_index": 1,
+            "evidence_sha256": "e4697f0db140f33a41439523101008d74d7de8fc0a7c95311746f1fc3e97f919",
+            "pointer": "/components/1"
+          }
+        ],
+        "reason_codes": [
+          "observed_support"
+        ]
+      },
+      "attributions": [
+        {
+          "cause": "model",
+          "confidence": "high",
+          "evidence_refs": [
+            {
+              "evidence_index": 0,
+              "evidence_sha256": "822345b008b98e54aefe5676003d3f0813133597aefca33ea4c70c70465adc31",
+              "pointer": "/components/2"
+            },
+            {
+              "evidence_index": 1,
+              "evidence_sha256": "e4697f0db140f33a41439523101008d74d7de8fc0a7c95311746f1fc3e97f919",
+              "pointer": "/components/1"
+            },
+            {
+              "evidence_index": 2,
+              "evidence_sha256": "66f8e68e6ba3114a97bd7929e18fa3f66a2b278174fcb0c8e2b0fe4d9970eac2",
+              "pointer": "/components/1"
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "claim_coverage": {
+        "status": "unavailable",
+        "reason_codes": [
+          "source_incomplete"
+        ],
+        "reviewed_message_refs": []
+      }
+    },
+    "claim_coverage_notice": "The Judge reports that claim-review coverage is unavailable. This is separate from the overall verdict and assessment axes; a pass does not prove all claims were verified. See assessment.claim_coverage for the reported reasons and reviewed references.",
+    "explanation": "The Judge reported an issue overall. The Judge attributed a contributing cause to the model. This summary is not step-specific and does not independently establish capture absence or an Agent defect; consult the original issues, assessment and evidence gaps.",
+    "step_explanations": [
+      {
+        "step_id": "step-1",
+        "message": "The Judge reported an issue for this step. See the referenced issue IDs for its findings."
+      },
+      {
+        "step_id": "step-2",
+        "message": "The Judge reported an issue for this step. See the referenced issue IDs for its findings."
+      },
+      {
+        "step_id": "step-3",
+        "message": "The Judge reported an issue for this step. See the referenced issue IDs for its findings."
+      }
+    ]
+  }
+}
