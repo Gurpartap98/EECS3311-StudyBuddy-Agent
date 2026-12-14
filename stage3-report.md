@@ -348,15 +348,23 @@ Most runs logged missing model/tool OTLP observations (`Trace spans/models/tools
 
 ## 6. Submission Checklist Mapping
 
-- [x] Eval entry + agent profile + build files  
-- [x] JUnit tests + README/commands in this report  
-- [x] Ten official Cases with JSON evidence + screenshots  
-- [x] Stage 3 report (Markdown + PDF)  
-- [ ] Course portal: submit repo URL (student action)
+Each item from Section 9 of the Stage 3 instructions, and where it is in the repository (https://github.com/Gurpartap98/EECS3311-StudyBuddy-Agent):
 
-**Known omissions in published evidence:** the hidden `results/.kuma/` step-submission folders are not committed (they contain raw agent outputs; to be added after a redaction check), and a screenshot of the final local preflight run is not included — Codex reported preflight PASS in its session (§2).
+| Required item (Section 9) | Location in repository |
+|---------------------------|------------------------|
+| Java evaluation entry point | `src/main/java/studybuddy/EvalSession.java`, started by `--eval-session` in `src/main/java/studybuddy/StudyBuddyApp.java` |
+| Agent profile | `stage3/course-demo/requirement.md` (BR-01 to BR-10) |
+| Updated build files | `pom.xml` (shaded `Agent.jar`, Java 17), `stage3/course-demo/Dockerfile`, `stage3/course-demo/my-agent.jar` |
+| Automated tests | `src/test/java/studybuddy/` (20 tests, all passing; see §3) |
+| README: local build, preflight, evaluation | `README.md`, section "Stage 3 — tests, preflight, and KUMA evaluation" |
+| Stage 3 report | `stage3-report.md` and `stage3-report.pdf` |
+| Evidence for the ten official Cases | `stage3/course-demo/results/run_<id>-case.json` (generated Case) and `run_<id>.json` (Judge report) for all ten run IDs in §4; screenshots in `stage3/screenshots/` |
 
----
+**Evidence check before publishing.** All committed results files and screenshots were checked for API keys. None contain one; screenshots show only variable names such as `-e KUMA_API_KEY`. No redaction was needed.
+
+**Omissions.**
+- The hidden `results/.kuma/` folders (raw step submissions) are not included. My review of each Case relies on the Judge report, which quotes and cites the agent's output for every step.
+- There is no separate screenshot of the local preflight run. Preflight results are recorded in the Codex excerpts in §2, which report a pass after each change.
 
 ## Appendix — Screenshot index
 
