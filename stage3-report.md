@@ -155,8 +155,6 @@ These prompts were written from the Judge findings of Cases 01–04 (see §4).
 
 ![JUnit BUILD SUCCESS](stage3/screenshots/junit_build_success.png)
 
-*The screenshot is from an earlier `mvn test` run, taken before `EvalSessionEdgeCaseTest` was added; the current count is 31.*
-
 ---
 
 ## 4. KUMA Evaluation and Case Analyses (01–10)

@@ -5,7 +5,7 @@ Evidence for [`stage3-report.md`](../../stage3-report.md). Full JSON results are
 ## JUnit
 | File | Shows |
 |------|-------|
-| `junit_build_success.png` | `mvn test`: all tests pass, BUILD SUCCESS |
+| `junit_build_success.png` | `mvn test`: Tests run: 31, Failures: 0, BUILD SUCCESS |
 
 ## Codex
 | File | Shows |
